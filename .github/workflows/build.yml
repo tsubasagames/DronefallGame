@@ -15,12 +15,13 @@ jobs:
       shell: powershell
       run: |
         New-Item -ItemType Directory -Force -Path "Assets"
+        [System.Reflection.Assembly]::LoadWithPartialName("System.Drawing") | Out-Null
         if (-not (Test-Path "Assets\Square150x150Logo.png")) {
-          $bmp = New-Object Drawing.Bitmap 150, 150
+          $bmp = New-Object System.Drawing.Bitmap 150, 150
           $bmp.Save("Assets\Square150x150Logo.png")
         }
         if (-not (Test-Path "Assets\Square44x44Logo.png")) {
-          $bmp = New-Object Drawing.Bitmap 44, 44
+          $bmp = New-Object System.Drawing.Bitmap 44, 44
           $bmp.Save("Assets\Square44x44Logo.png")
         }
 
