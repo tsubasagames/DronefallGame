@@ -1,0 +1,22 @@
+name: Build MSIX Package
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v4
+
+    - name: Create MSIX Package
+      run: |
+        MakeAppx.exe pack /d . /p Dronefall.msix /o
+
+    - name: Upload Package Artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: Dronefall-MSIX
+        path: Dronefall.msix
