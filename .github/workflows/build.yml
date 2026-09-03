@@ -11,9 +11,25 @@ jobs:
     - name: Checkout Code
       uses: actions/checkout@v4
 
-    - name: Create MSIX Package
+    - name: Generate Dummy Logos if Missing
+      shell: powershell
       run: |
-        MakeAppx.exe pack /d . /p Dronefall.msix /o
+        New-Item -ItemType Directory -Force -Path "Assets"
+        if (-not (Test-Path "Assets\Square150x150Logo.png")) {
+          $bmp = New-Object Drawing.Bitmap 150, 150
+          $bmp.Save("Assets\Square150x150Logo.png")
+        }
+        if (-not (Test-Path "Assets\Square44x44Logo.png")) {
+          $bmp = New-Object Drawing.Bitmap 44, 44
+          $bmp.Save("Assets\Square44x44Logo.png")
+        }
+
+    - name: Create MSIX Package
+      shell: powershell
+      run: |
+        $makeappx = Get-ChildItem -Path "C:\Program Files (x86)\Windows Kits\10\bin" -Filter "makeappx.exe" -Recurse | Where-Object { $_.FullName -like "*x64*" } | Select-Object -First 1 -ExpandProperty FullName
+        Write-Host "Found MakeAppx at: $makeappx"
+        & "$makeappx" pack /d . /p Dronefall.msix /o
 
     - name: Upload Package Artifact
       uses: actions/upload-artifact@v4
