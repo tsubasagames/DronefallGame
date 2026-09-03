@@ -4,7 +4,6 @@
   xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
   xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities">
 
-  <!-- Matches your Microsoft Partner Center Identity -->
   <Identity
     Name="TsubasaGames.Dronefall"
     Publisher="CN=5019E670-A3F8-42A6-BDCF-78D5DAFF8D6D"
@@ -14,7 +13,7 @@
   <Properties>
     <DisplayName>Dronefall</DisplayName>
     <PublisherDisplayName>TsubasaGames</PublisherDisplayName>
-    <Logo>fpsgame_Data\Resources\unity default resources</Logo>
+    <Logo>Assets\Square150x150Logo.png</Logo>
   </Properties>
 
   <Dependencies>
@@ -30,7 +29,9 @@
       <uap:VisualElements
         DisplayName="Dronefall"
         Description="Dronefall 3D FPS Game"
-        BackgroundColor="transparent">
+        BackgroundColor="transparent"
+        Square150x150Logo="Assets\Square150x150Logo.png"
+        Square44x44Logo="Assets\Square44x44Logo.png">
       </uap:VisualElements>
     </Application>
   </Applications>
