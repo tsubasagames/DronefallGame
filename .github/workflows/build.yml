@@ -11,18 +11,15 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Create MSIX Package with MakeAppx
-        run: |
-          # Find the Windows 10/11 SDK MakeAppx.exe path dynamically on the runner
-          $makeAppxPath = (Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin\*\x64\makeappx.exe" | Select-Object -ExpandProperty FullName | Select-Object -Last 1)
-          
-          Write-Host "Using MakeAppx at: $makeAppxPath"
-
-          # Run the packaging command
-          & $makeAppxPath pack /d . /p "$PWD\Dronefall.msix" /v
+      - name: MSIX Build
+        id: msix-build
+        uses: BHznJNs/msix-build@v0.9
+        with:
+          app-build-path: .
+          appx-manifest-path: ./AppxManifest.xml
 
       - name: Upload MSIX Artifact
         uses: actions/upload-artifact@v4
         with:
           name: Dronefall-MSIX
-          path: ./Dronefall.msix
+          path: ${{ steps.msix-build.outputs.msix-path }}
