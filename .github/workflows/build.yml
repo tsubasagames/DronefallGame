@@ -11,15 +11,14 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Set up MSStore CLI
-        run: dotnet tool install --global microsoft.store.cli
-
-      - name: Build MSIX Package
+      - name: Create MSIX Package with MakeAppx
         run: |
-          msstore package . --arch x64 --output ./output-msix
+          # MakeAppx packs the current directory into an .msix file
+          # Ensure your AppxManifest.xml is properly formatted in the root directory
+          makepackage /d . /p ./Dronefall.msix /v
 
       - name: Upload MSIX Artifact
         uses: actions/upload-artifact@v4
         with:
           name: Dronefall-MSIX
-          path: ./output-msix/*.msix
+          path: ./Dronefall.msix
