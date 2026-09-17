@@ -32,6 +32,13 @@ jobs:
           Copy-Item "*.dll" $packageDir -ErrorAction SilentlyContinue
           Copy-Item "*.exe" $packageDir -ErrorAction SilentlyContinue
 
+          # Automatically update AppxManifest.xml to use Dronefall.exe instead of fpsgame.exe
+          $manifestPath = Join-Path $packageDir "AppxManifest.xml"
+          $manifestContent = Get-Content $manifestPath -Raw
+          $manifestContent = $manifestContent -replace 'fpsgame\.exe', 'Dronefall.exe'
+          Set-Content $manifestPath $manifestContent
+          Write-Host "Updated AppxManifest.xml executable reference to Dronefall.exe"
+
           # Automatically extract the icon embedded inside Dronefall.exe
           $exePath = Join-Path $packageDir "Dronefall.exe"
           Write-Host "Extracting icon from $exePath..."
