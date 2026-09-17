@@ -7,18 +7,59 @@ on:
 jobs:
   build:
     runs-on: windows-latest
+
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Create MSIX Package
+      - name: Prepare MSIX package directory and extract icon
+        shell: pwsh
         run: |
-          # Locate MakeAppx.exe from the Windows SDK installed on the runner
-          $makeAppxPath = (Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin\*\x64\makeappx.exe" | Select-Object -ExpandProperty FullName | Select-Object -Last 1)
-          Write-Host "Using MakeAppx at: $makeAppxPath"
+          Add-Type -AssemblyName System.Drawing
 
-          # Pack the current directory containing your files and AppxManifest.xml into an .msix
-          & $makeAppxPath pack /d . /p "$PWD\Dronefall.msix" /v
+          $packageDir = Join-Path $PWD "msix-package"
+          if (Test-Path $packageDir) {
+            Remove-Item $packageDir -Recurse -Force
+          }
+
+          New-Item -ItemType Directory -Path (Join-Path $packageDir "Assets") -Force | Out-Null
+
+          # Copy Unity build files and manifest
+          Copy-Item "AppxManifest.xml" $packageDir
+          Copy-Item "Dronefall.exe" $packageDir
+          Copy-Item "Dronefall_Data" $packageDir -Recurse
+          Copy-Item "MonoBleedingEdge" $packageDir -Recurse -ErrorAction SilentlyContinue
+          Copy-Item "*.dll" $packageDir -ErrorAction SilentlyContinue
+          Copy-Item "*.exe" $packageDir -ErrorAction SilentlyContinue
+
+          # Automatically extract the icon embedded inside Dronefall.exe
+          $exePath = Join-Path $packageDir "Dronefall.exe"
+          Write-Host "Extracting icon from $exePath..."
+          
+          $icon = [System.Drawing.Icon]::ExtractAssociatedIcon($exePath)
+          if ($icon) {
+              $bitmap = $icon.ToBitmap()
+              $bitmap.Save((Join-Path $packageDir "Assets\Square150x150Logo.png"), [System.Drawing.Imaging.ImageFormat]::Png)
+              $bitmap.Save((Join-Path $packageDir "Assets\Square44x44Logo.png"), [System.Drawing.Imaging.ImageFormat]::Png)
+              $bitmap.Dispose()
+              $icon.Dispose()
+              Write-Host "Successfully extracted and saved game icons!"
+          } else {
+              throw "Failed to extract icon from Dronefall.exe"
+          }
+
+      - name: Create MSIX Package
+        shell: pwsh
+        run: |
+          $makeAppxPath = (
+            Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin\*\x64\makeappx.exe" |
+            Sort-Object FullName |
+            Select-Object -Last 1 -ExpandProperty FullName
+          )
+          & $makeAppxPath pack `
+            /d "$PWD\msix-package" `
+            /p "$PWD\Dronefall.msix" `
+            /v
 
       - name: Upload MSIX Artifact
         uses: actions/upload-artifact@v4
