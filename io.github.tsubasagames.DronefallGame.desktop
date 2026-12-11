@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Dronefall
+Comment=3D first-person shooter game
+Exec=dronefall
+Icon=io.github.tsubasagames.DronefallGame
+Categories=Game;ActionGame;
+Terminal=false
