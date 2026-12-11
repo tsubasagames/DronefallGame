@@ -3,6 +3,6 @@ Type=Application
 Name=Dronefall
 Comment=3D first-person shooter game
 Exec=dronefall
-Icon=io.github.voidworksinteractive.DronefallGame
+Icon=io.github.voidworks_interactive.DronefallGame
 Categories=Game;ActionGame;
 Terminal=false

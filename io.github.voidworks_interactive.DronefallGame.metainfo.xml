@@ -1,22 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>io.github.voidworksinteractive.DronefallGame</id>
+  <id>io.github.voidworks_interactive.DronefallGame</id>
   <metadata_license>CC0-1.0</metadata_license>
-  <project_license>LicenseRef-proprietary=https://github.com/voidworksinteractive/DronefallGame/blob/main/LICENSE</project_license>
+  <project_license>LicenseRef-proprietary=https://github.com/voidworks-interactive/DronefallGame/blob/main/LICENSE</project_license>
   <name>Dronefall</name>
   <summary>First-person shooter action game</summary>
   <description>
     <p>Dronefall is a 3D first-person shooter game built with Unity.</p>
   </description>
-  <launchable type="desktop-id">io.github.voidworksinteractive.DronefallGame.desktop</launchable>
-  <developer id="io.github.voidworksinteractive">
+  <launchable type="desktop-id">io.github.voidworks_interactive.DronefallGame.desktop</launchable>
+  <developer id="io.github.voidworks_interactive">
     <name>VoidWorks Interactive</name>
   </developer>
   <url type="homepage">https://voidworksinteractive.itch.io/dronefall</url>
   <screenshots>
     <screenshot type="default">
       <caption>Gameplay screenshot</caption>
-      <image>https://raw.githubusercontent.com/voidworksinteractive/DronefallGame/main/screenshot.png</image>
+      <image>https://raw.githubusercontent.com/voidworks-interactive/DronefallGame/main/screenshot.png</image>
     </screenshot>
   </screenshots>
   <releases>
